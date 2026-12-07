@@ -1463,8 +1463,19 @@ const WEEKS=[{
   ],
   issues:[],
   next:[]
+},{
+  id:'2026-12-w2',label:'12월 2주차',live:true,from:'2026-12-07',to:'2026-12-13',asof:'2026.12.07',
+  insSub:'',
+  ins:[],
+  done:[
+    {grp:'레뷰 체험단',sub:'세라마이드 캡슐크림 50ml',items:[
+      {st:'done',dt:'12/07',t:'레뷰 체험단 인플루언서 선정 · 세라마이드 캡슐크림 3건',d:'• 12/07(월) 레뷰 체험단 3건의 인플루언서를 선정함(광고주 선정)\n• 29차 블로그+구매평 · 30차 인스타그램 배송형 · 31차 유튜브 쇼츠 단독형\n• 제품: [온살] 세라마이드 캡슐크림 50ml'}
+    ]}
+  ],
+  issues:[],
+  next:[]
 }];
-const WS={w:3};
+const WS={w:4};
 function renderWeekly(){
   const W=WEEKS[WS.w];
   const el=document.getElementById('banner');el.className='';el.innerHTML='';
