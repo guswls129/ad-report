@@ -721,9 +721,22 @@ const WKCMT3={
     ['다음 액션',['**1. 남·여 비교 (12/10까지)** — 그대로 두고 비교. 여성이 더 저렴하면 확대, 비슷하면 남성 유지, 나쁘면 종료','**2. 로션 정리** — 육은영·convenience 종료, 노익스 01은 12/09까지 반응 없으면 종료. 12/10에 노익스 02 구매당 비용이 4만원 이하면 예산 유지, 아니면 일 2만원 → 1.6만원','**3. 로션 신규 소재** — 영상형 중심, 노익스 02 변형 2~3개를 12/09 이후 투입(소재 3개 이하)','**4. 담비 PA는 유지, 증액은 보류 (12/10까지)** — 그때까지 구매가 없으면 예산 줄이기 검토']]
   ]}
 };
-const CWK={web:2,onsal:1};
+const WKCMT4={
+  web:{t:'이번 주 인사이트',p:'12/07(월)~12/13(일) 기준 · 자사몰 랜딩 · 12/07 데이터까지',rows:[
+    ['결론','**12/07 구매 2건으로 한 주를 시작함.** 12/09~12/10에 로션 정리와 남·여 비교를 판단함.'],
+    ['이번 주 변경','아직 변경 없음 · 예정: 12/09 노익스 01 판단, 12/10 남·여 비교·노익스 02 판단'],
+    ['이번 주 성과','12/07 광고비 **53,433원** · 노출 2,780 · 구매 **2건** · ROAS **144%**'],
+    ['핵심 인사이트',[
+      '**구매 2건 모두 영상 광고에서 나옴** — 노익스 02 로션 1건 · 담비 PA 1건',
+      '**노익스 02가 로션 예산의 약 94%를 씀** — 누적 59,809원·구매 2건(구매당 약 3.0만원)',
+      '**여성(F)은 아직 구매 0건** — 누적 33,747원, 오일투폼(남) 구매당 비용(약 4.7만원)의 약 70% 수준까지 씀'
+    ]],
+    ['다음 액션',['**1. 12/09 로션** — 노익스 01은 반응 없으면 종료','**2. 12/10 남·여 비교** — 여성(F)이 구매 없이 5~6만원을 쓰면 종료, 더 저렴하면 확대','**3. 12/10 노익스 02** — 구매당 비용 4만원 이하면 예산 유지, 아니면 일 2만원 → 1.6만원','**4. 담비 PA** — 유지, 증액은 12/10 이후 판단']]
+  ]}
+};
+const CWK={web:3,onsal:1};
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-cw]');if(!b)return;CWK[b.dataset.k]=+b.dataset.cw;render()});
-function cmtCard(k){const c=(CWK[k]===2&&WKCMT3[k])?WKCMT3[k]:(CWK[k]>=1&&WKCMT2[k])?WKCMT2[k]:WKCMT[k];if(!c)return '';const wsel=WKCMT2[k]?`<div class="chips" style="margin:0 0 8px"><button class="chip${CWK[k]===0?' on':''}" data-k="${k}" data-cw="0">11/16~11/22</button><button class="chip${CWK[k]===1?' on':''}" data-k="${k}" data-cw="1">11/23~11/29${k==='onsal'?' · 종료':''}</button>${WKCMT3[k]?`<button class="chip${CWK[k]===2?' on':''}" data-k="${k}" data-cw="2">11/30~12/06</button>`:''}</div>`:'';
+function cmtCard(k){const c=(CWK[k]===3&&WKCMT4[k])?WKCMT4[k]:(CWK[k]===2&&WKCMT3[k])?WKCMT3[k]:(CWK[k]>=1&&WKCMT2[k])?WKCMT2[k]:WKCMT[k];if(!c)return '';const wsel=WKCMT2[k]?`<div class="chips" style="margin:0 0 8px"><button class="chip${CWK[k]===0?' on':''}" data-k="${k}" data-cw="0">11/16~11/22</button><button class="chip${CWK[k]===1?' on':''}" data-k="${k}" data-cw="1">11/23~11/29${k==='onsal'?' · 종료':''}</button>${WKCMT3[k]?`<button class="chip${CWK[k]===2?' on':''}" data-k="${k}" data-cw="2">11/30~12/06</button>`:''}${WKCMT4[k]?`<button class="chip${CWK[k]===3?' on':''}" data-k="${k}" data-cw="3">12/07~12/13</button>`:''}</div>`:'';
   return `<div class="card" style="margin-top:0;margin-bottom:8px">${wsel}<div style="font-weight:800;font-size:16px;margin-bottom:6px">${c.t||'이번 주 한눈에'} <span style="font-weight:400;font-size:12px;color:var(--ink3)">${c.p}</span></div>${c.rows.map((r,i)=>`<div style="display:flex;gap:14px;padding:10px 0;${i?'border-top:1px solid rgba(127,127,127,.2)':''}"><div style="flex:0 0 108px;font-weight:700;font-size:13px;color:var(--accent)">${r[0]}</div><div style="flex:1"><div style="font-size:14px;line-height:1.6">${(Array.isArray(r[1])?'<ul style="margin:0;padding-left:18px;display:flex;flex-direction:column;gap:5px">'+r[1].map(x=>'<li>'+x+'</li>').join('')+'</ul>':r[1]).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>')}</div>${r[2]?`<div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:10px">${r[2].map(i=>`<div style="width:110px"><img src="${i[0].startsWith('IMG:')?(IMG[i[0].slice(4)]||''):i[0]}" alt="${i[1]}" style="width:110px;height:110px;object-fit:cover;border-radius:10px;display:block;background:rgba(127,127,127,.12)"><div style="font-size:11px;color:var(--ink3);margin-top:4px;line-height:1.3">${i[1]}</div></div>`).join('')}</div>`:''}</div></div>`).join('')}</div>`}
 function webCrBySet(){
   const G=[['261117_all in one lotion','올인원 로션'],['261117_oil to foam','오일투폼'],['261118_PA_reels','담비 PA 광고'],['261204_oil to foam (F)','오일투폼 여성(F)']];
