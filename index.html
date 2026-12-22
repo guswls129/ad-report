@@ -1703,12 +1703,14 @@ const WEEKS=[{
       {st:'prog',dt:'12/21',t:'12월 댓글 이벤트 당첨자 경품 배송',d:'• 12/22(화) 12월 댓글 이벤트 당첨자 경품(세라마이드 캡슐 크림) 배송'}
     ]},
     {grp:'루메아카이브 Meta 광고',sub:'자사몰 랜딩 · 희철리즘 PPL · 선크림 히든링크 · PA',items:[
-      {st:'prog',dt:'12/21',t:'운영 현황 (12/21 기준)',big:'12/21 광고비 81,260원 · 구매 2건',d:'• 구매: 이고사 PA 1건(12,900원) · 노익스 02 1건(9,900원) — 지난주 상위 소재에서 구매가 이어짐\n• 신규유입(남성 로션) 세트에서도 구매 1건 추가\n• 정훈 PA 링크 클릭률 4.97%로 가장 높은 반응 → 구매 연결 확인 중\n• 12/22 선크림 히든링크 소재 정리: 24h secret blink 종료(누적 24,956원 · 클릭당 2,081원 — 클릭은 들어오지만 구매 연결이 없어, 같은 예산을 구매가 나온 소재와 새 소재에 집중) → 류준민 선크림 릴스(261222_jun-min reels) 추가 완료(앰버서더 2차 활용 12/31까지) · 예산은 구매가 나온 magazine winter_03 중심으로\n• 12/22 김윤 PA(남성) 일 예산 5천원으로 축소 — 최근 7일 구매 1건(ROAS 33%)이라 광고비를 아끼면서 소재는 유지, 12/24(목) 정훈 PA 결과와 함께 결정\n• 운영 중: 올인원 로션 · 오일투폼(남) · PA(이고사·김윤·정훈) · 희철리즘 PPL · 선크림 히든링크'}
+      {st:'prog',dt:'12/21',t:'운영 현황 (12/21 기준)',big:'12/21 광고비 81,260원 · 구매 2건',d:'• 구매: 이고사 PA 1건(12,900원) · 노익스 02 1건(9,900원) — 지난주 상위 소재에서 구매가 이어짐\n• 신규유입(남성 로션) 세트에서도 구매 1건 추가\n• 정훈 PA 링크 클릭률 4.97%로 가장 높은 반응 → 구매 연결 확인 중\n• 12/22 선크림 히든링크 소재 정리: 24h secret blink 종료(누적 24,956원 · 클릭당 2,081원 — 클릭은 들어오지만 구매 연결이 없어, 같은 예산을 구매가 나온 소재와 새 소재에 집중) → 류준민 선크림 릴스(261222_jun-min reels) 추가 완료(앰버서더 2차 활용 12/31까지) · 예산은 구매가 나온 magazine winter_03 중심으로\n• 12/22 김윤 PA(남성) 일 예산 5천원으로 축소 — 최근 7일 구매 1건(ROAS 33%)이라 광고비를 아끼면서 소재는 유지, 12/24(목) 정훈 PA 결과와 함께 결정\n• 운영 중: 올인원 로션 · 오일투폼(남) · PA(이고사·김윤·정훈·동준) · 희철리즘 PPL · 선크림 히든링크'},
+      {st:'done',dt:'12/22',t:'동준 님 콘텐츠 PA 광고 세팅',d:'• 12/22(화) 동준 님(스쿠알란 베리어 오일투폼) 콘텐츠로 PA 광고를 세팅함(광고 세트 261222_PA_reels_(Dong-Jun))\n• PA 기간 1개월\n• 확인할 점: 같은 오일투폼 PA인 정훈 · 김윤과 클릭·구매 비교',imgs:[{u:'img/w_dongjun.png',cap:'동준 님 콘텐츠',q:1}]}
     ]}
   ],
   issues:[],
   next:[
     {t:'정훈 PA 구매 연결 확인',s:'12/21 링크 클릭률 4.97%로 반응 좋음 · 구매 흐름 확인',du:'12/23(수)'},
+    {t:'동준 PA 초반 반응 확인',s:'12/22 세팅 · 오일투폼 · PA 1개월 · 정훈 · 김윤 PA와 클릭·구매 비교',du:'12/24(목)'},
     {t:'김윤 · 정훈 PA 예산 결정',s:'12/22 김윤 PA 일 예산 5천원으로 축소 · 정훈 PA 구매 연결 확인 후 반응 좋은 쪽에 예산 집중 제안',du:'12/24(목)'},
     {t:'상위 소재 구매 흐름 확인',s:'이고사 PA · 노익스 02 · 희철리즘 V2 · 12/21에도 이고사 PA·노익스 02 구매',du:'12/23(수)'},
     {t:'선크림 히든링크 소재 비교',s:'12/22 24h secret blink 종료 · 12/22 류준민 선크림 릴스(261222_jun-min reels) 추가 · magazine winter_03 · message와 3일(또는 1.5만원) 뒤 비교 · 류준민 소재는 12/31 종료',du:'12/25(금)'},
@@ -1728,12 +1730,13 @@ function renderWeekly(){
   const fmt=s=>{const d=P(s);return `${d.getMonth()+1}/${d.getDate()}(${'일월화수목금토'[d.getDay()]})`};
   const stl={done:'완료',prog:'진행중',carry:'이월',todo:'정기',issue:'이슈',wkins:'인사이트'};
   const secH=g=>!g.items.length?`<div class="wk-sec"><div class="gh"><h3>${esc(g.grp)}</h3><span>${esc(g.sub)}</span></div><p style="color:var(--ink3);font-size:13px;margin:4px 0 0">아직 업데이트 없음</p></div>`:`<div class="wk-sec"><div class="gh"><h3>${esc(g.grp)}</h3><span>${esc(g.sub)}</span></div><div class="wk-cards">${g.items.map(t=>`<div class="wk-c ${t.st}${t.imgs?' has-im':''}"><div class="r1"><span class="wb ${t.st}">${stl[t.st]}</span>${t.dt?`<span class="dt">${esc(/^\d{1,2}\/\d{1,2}$/.test(t.dt)?t.dt+'('+'일월화수목금토'[new Date(2026,+t.dt.split('/')[0]-1,+t.dt.split('/')[1]).getDay()]+')':t.dt)}</span>`:''}</div><h4>${esc(t.t)}</h4>${t.big?`<div class="wk-big">${esc(t.big)}</div>`:''}<p style="white-space:pre-line">${t.raw?t.d:esc(t.d)}</p>${t.imgs?`<div class="wk-im">${t.imgs.map(i=>`<div class="${i.p?'p':''}${i.q?' q':''}">${i.h?`<a href="${i.h}" target="_blank" rel="noopener" style="display:block">`:''}${i.v?`<video src="${i.v}" poster="${i.u||''}" controls playsinline preload="metadata"></video>`:`<img src="${i.u?i.u:(i.s?WK_IMG[i.s]:(IMG[i.k]||''))}" alt="${esc(i.cap)}">`}${i.h?'</a>':''}<span>${esc(i.cap)}${i.h?' ↗':''}</span></div>`).join('')}</div>`:''}</div>`).join('')}</div></div>`;
-  const secs=(()=>{let o='',D=W.done;for(let i=0;i<D.length;i++){if(D[i].pair&&D[i+1]&&D[i+1].pair){o+='<div class="wk-pair">'+secH(D[i])+secH(D[i+1])+'</div>';i++}else o+=secH(D[i])}return o})();
+  const mi=(W.ins&&W.ins.length)?W.done.findIndex(g=>/Meta 광고/.test(g.grp)):-1;
+  const secs=(()=>{let o='',D=W.done.map((g,k)=>k===mi?Object.assign({},g,{items:W.ins.concat(g.items)}):g);for(let i=0;i<D.length;i++){if(D[i].pair&&D[i+1]&&D[i+1].pair){o+='<div class="wk-pair">'+secH(D[i])+secH(D[i+1])+'</div>';i++}else o+=secH(D[i])}return o})();
   const nxt=`<div class="wk-n">${W.next.map((n,i)=>`<div class="row"><div class="pr">${i+1}</div><div class="tx">${esc(n.t)}${n.s?`<small>${esc(n.s)}</small>`:''}</div><div class="du">${esc(n.du)}</div></div>`).join('')}</div>`;
   const wsel=WEEKS.map((w,i)=>`<button class="chip${i===WS.w?' on':''}" data-w="${i}">${esc(w.label)}</button>`).join('');
   document.getElementById('view').innerHTML=`
   <div class="hero"><div><h2>주간 업무 보고</h2><p>${esc(W.label)} · ${fmt(W.from)} ~ ${fmt(W.to)}${W.live?' · 진행 중':''}</p></div><div class="wk-sel" id="wk-sel">${wsel}</div></div>
-  ${W.ins&&W.ins.length?secH({grp:'이번 주 인사이트',sub:W.insSub||'',items:W.ins}):''}
+  ${W.ins&&W.ins.length&&mi<0?secH({grp:'이번 주 인사이트',sub:W.insSub||'',items:W.ins}):''}
   ${secs}
   ${W.issues&&W.issues.length?secH({grp:'이슈 사항',sub:'조율이 필요한 사항',items:W.issues}):''}
   ${W.next.length?`  <div class="wk-sec"><div class="gh"><h3>다음 주 계획</h3><span>${W.live?'다음 계획':'당시 계획'} · 우선순위 순 · 마감일</span></div>${nxt}</div>`:''}
